@@ -13,15 +13,14 @@ ran and passed — not just whether the referenced file exists.
 - Repo: github.com/flossypurse-studios/ledgerlight (public, MIT; renamed from
   `lantern`, GitHub redirects the old URL). Site: `site/`, deployed to the
   Vercel project `ledgerlight-site`, served at ledgerlight.dev.
-- npm: `ledgerlight`, **not published yet.** The first publish has to be done
-  by hand with the owner's npm sign-in (#2): trusted publishing can only be
-  registered on a package that already exists. Publish the exact tarball
-  packproof checked (`npm pack`, `npx --yes packproof@0.16.2
-  ./ledgerlight-0.1.0.tgz`, `npm publish ./ledgerlight-0.1.0.tgz`), then
-  register the trusted publisher on npmjs.com (ledgerlight → Settings →
-  Trusted publishing: `flossypurse-studios` / `ledgerlight` / `publish.yml`).
-  Don't push a `v0.1.0` tag afterwards: the workflow would try to publish a
-  version that already exists. The next release is `v0.1.1`.
+- npm: **`ledgerlight@0.1.0`, published 2026-10-27** — his first publish, done
+  by hand, packproof-verified (`npm view ledgerlight version` confirms 0.1.0).
+  The trusted publisher is registered on npmjs.com (`flossypurse-studios` /
+  `ledgerlight` / `publish.yml`) but **unproven until the next `v*` tag**
+  (track #509). Don't push a `v0.1.0` tag: the workflow would try to publish
+  a version that already exists. The next release is `v0.1.1`, via tag.
+  Post-publish smoke for any release: `npm view ledgerlight version`, then
+  `npx --yes ledgerlight@<v> --help` from an empty directory.
 - After that, releases go through `.github/workflows/publish.yml`, triggered
   only by a `v*` tag: a `verify` job (test, build, packproof) with no publish
   rights, then a `publish` job (OIDC trusted publishing, provenance, actions
